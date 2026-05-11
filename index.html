@@ -218,8 +218,41 @@
   .invest .row .amount{font-family:var(--display);font-size:42px;letter-spacing:-0.04em;font-weight:600;font-feature-settings:"tnum","ss01"}
   .invest .row .amount sub{font-family:var(--mono);font-size:11px;letter-spacing:0.14em;color:var(--muted);margin-left:6px;vertical-align:baseline}
 
+  /* License subscription card */
+  .lic{margin-top:48px;border:1px solid var(--hair);background:var(--paper-light)}
+  .lic-head{padding:32px 40px 24px;border-bottom:1px solid var(--hair)}
+  .lic-head .ix{font-family:var(--mono);font-size:10.5px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent-deep);display:block;margin-bottom:10px}
+  .lic-head h4{font-family:var(--display);font-size:26px;font-weight:600;letter-spacing:-0.032em;margin-bottom:10px}
+  .lic-head h4 em{color:var(--crimson-deep);font-style:italic}
+  .lic-head p{font-size:14px;color:var(--ink-soft);line-height:1.6;max-width:74ch}
+  .lic-rate{display:grid;grid-template-columns:1fr 1fr;background:var(--paper)}
+  .lic-rate .col{padding:24px 40px;border-right:1px solid var(--hair)}
+  .lic-rate .col:last-child{border-right:none}
+  .lic-rate .col .y{font-family:var(--mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .lic-rate .col .y .tag{font-family:var(--mono);font-size:9px;letter-spacing:0.16em;color:var(--crimson-deep);padding:3px 7px;background:rgba(164,27,36,0.08);border-radius:3px}
+  .lic-rate .col .p{font-family:var(--display);font-size:34px;font-weight:600;letter-spacing:-0.04em;font-feature-settings:"tnum","ss01";line-height:1}
+  .lic-rate .col .p sub{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;color:var(--muted);margin-left:6px;vertical-align:baseline}
+  .lic-rate .col .u{font-size:13px;color:var(--muted);margin-top:6px}
+  .lic-bundle{padding:28px 40px;background:var(--ink);color:var(--paper-light);display:grid;grid-template-columns:1fr auto auto;gap:32px;align-items:center}
+  .lic-bundle .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:6px}
+  .lic-bundle h5{font-family:var(--display);font-size:20px;font-weight:550;letter-spacing:-0.022em}
+  .lic-bundle h5 span{display:block;font-family:var(--sans);font-size:13px;font-weight:400;color:#C7BFB2;margin-top:4px;letter-spacing:0}
+  .lic-bundle .yrcol{text-align:right;border-left:1px solid #3A332C;padding-left:32px}
+  .lic-bundle .yrcol .ly{font-family:var(--mono);font-size:9.5px;letter-spacing:0.18em;text-transform:uppercase;color:#9C9388;margin-bottom:4px}
+  .lic-bundle .yrcol .lt{font-family:var(--display);font-size:24px;font-weight:600;letter-spacing:-0.035em;font-feature-settings:"tnum","ss01"}
+  .lic-bundle .yrcol .lt sub{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;color:#9C9388;margin-left:4px;vertical-align:baseline}
+  .lic-foot{padding:22px 40px;font-size:13.5px;color:var(--ink-soft);line-height:1.6;display:flex;gap:14px;align-items:flex-start}
+  .lic-foot::before{content:"";flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--crimson);margin-top:8px}
+  .lic-foot strong{font-weight:600;color:var(--ink)}
+  @media (max-width:720px){
+    .lic-rate{grid-template-columns:1fr}
+    .lic-rate .col{border-right:none;border-bottom:1px solid var(--hair)}
+    .lic-bundle{grid-template-columns:1fr;gap:20px}
+    .lic-bundle .yrcol{text-align:left;border-left:none;border-top:1px solid #3A332C;padding-left:0;padding-top:16px}
+  }
+
   /* Not included note */
-  .excl{margin-top:48px;padding:36px 40px;border:1px dashed var(--crimson);background:rgba(183,32,42,0.03)}
+  .excl{margin-top:32px;padding:36px 40px;border:1px dashed var(--crimson);background:rgba(183,32,42,0.03)}
   .excl h4{font-family:var(--display);font-size:24px;font-weight:600;margin-bottom:12px;letter-spacing:-0.028em}
   .excl h4 em{color:var(--crimson-deep);font-style:italic}
   .excl > p{font-size:14.5px;color:var(--ink-soft);line-height:1.6;max-width:74ch}
@@ -685,16 +718,59 @@
       </div>
     </div>
 
-    <!-- Exclusions -->
+    <!-- License Subscription — paid direct to Odoo -->
+    <div class="lic">
+      <div class="lic-head">
+        <span class="ix">Annual License Subscription · Paid Direct to Odoo S.A.</span>
+        <h4>Odoo Enterprise — <em>per-user licensing</em></h4>
+        <p>The Centrix Plus implementation fee above is one-time. To run Odoo Enterprise, Mujezat Al-Shifa subscribes annually to Odoo S.A. on a per-user basis. This subscription is billed in <strong>USD</strong>, paid directly to Odoo, and is <strong>not part of the Centrix Plus quotation</strong>.</p>
+      </div>
+
+      <div class="lic-rate">
+        <div class="col">
+          <div class="y">Year 1 <span class="tag">20% intro</span></div>
+          <div class="p">$244.80<sub>USD / user / year</sub></div>
+          <div class="u">First year — introductory discount of 20% off the standard rate.</div>
+        </div>
+        <div class="col">
+          <div class="y">Year 2 onward</div>
+          <div class="p">$306.00<sub>USD / user / year</sub></div>
+          <div class="u">Standard published Odoo Enterprise per-user rate.</div>
+        </div>
+      </div>
+
+      <div class="lic-bundle">
+        <div>
+          <span class="lab">Recommended Starting Subscription</span>
+          <h5>5 users<span>One license per active user — POS cashier, accountant, store manager, purchasing, owner/admin.</span></h5>
+        </div>
+        <div class="yrcol">
+          <div class="ly">Year 1 Total</div>
+          <div class="lt">$1,224<sub>USD</sub></div>
+        </div>
+        <div class="yrcol">
+          <div class="ly">Year 2 + Annual</div>
+          <div class="lt">$1,530<sub>USD</sub></div>
+        </div>
+      </div>
+
+      <div class="lic-foot">
+        <div>
+          <strong>Scaling note:</strong> Every additional POS terminal deployed in the future requires <strong>1 additional Odoo user license</strong>. The starting subscription assumes one POS lane; a second café POS would bring the count to 6 users, and so on. Final user count is locked during the discovery phase.
+        </div>
+      </div>
+    </div>
+
+    <!-- Other exclusions -->
     <div class="excl">
-      <h4>Important — <em>Not Included</em> in This Quotation</h4>
+      <h4>Also <em>Not Included</em> in This Quotation</h4>
       <p>
-        The figures above cover implementation services delivered by Centrix Plus. The following items are paid directly by the client and are <strong>not part of this engagement</strong>:
+        Beyond the Odoo Enterprise user licenses above, the following items are also procured directly by the client and are <strong>not part of this engagement</strong>:
       </p>
       <ul>
-        <li><strong>Odoo Enterprise User Licenses</strong>Paid annually to Odoo S.A. Priced per user. Exact count confirmed during discovery.</li>
         <li><strong>Server Hosting Infrastructure</strong>Cloud server or on-premise hosting procured separately. Centrix Plus will advise on sizing.</li>
         <li><strong>Hardware &amp; Peripherals</strong>POS terminals, receipt printers, cash drawers, scanners, and network equipment sourced by the client.</li>
+        <li><strong>Third-Party Integrations</strong>Payment gateways (KNET, MyFatoorah, Tap), SMS providers, and external apps are scoped on request.</li>
       </ul>
     </div>
   </section>
