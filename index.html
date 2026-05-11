@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+<meta name="googlebot" content="noindex, nofollow" />
+<meta name="referrer" content="no-referrer" />
+<meta name="description" content="Confidential business proposal — Odoo Enterprise implementation for Mujezat Al-Shifa, prepared by Centrix Plus." />
+<title>Odoo Enterprise Implementation — Proposal for Mujezat Al-Shifa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBFAF7;           /* clean warm off-white */
+    --paper-light:#FFFFFF;
+    --paper-deep:#F2F0EA;
+    --ink:#0E1116;             /* near-black, slightly cool */
+    --ink-soft:#2A2F38;
+    --muted:#6B7280;
+    --hair:#E4E1D8;
+    --hair-soft:#EFEDE6;
+    --accent:#9A5B16;          /* refined copper */
+    --accent-deep:#6E3F0A;
+    --crimson:#A41B24;         /* Mujeza brand red */
+    --crimson-deep:#7A0F17;
+    --gold:#C49327;            /* refined gold */
+    --odoo:#714B67;            /* Odoo brand purple */
+    --display:'Inter Tight', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --serif:'Inter Tight', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --sans:'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --mono:'JetBrains Mono', ui-monospace, Menlo, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400;font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"cv11","ss03","calt"}
+  body{
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(to right, rgba(14,17,22,0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(14,17,22,0.025) 1px, transparent 1px),
+      radial-gradient(ellipse at 50% 0%, rgba(164,27,36,0.025), transparent 60%);
+    background-size: 80px 80px, 80px 80px, 100% 100%;
+    background-position: -1px -1px, -1px -1px, 0 0;
+    background-attachment: fixed;
+  }
+  ::selection{background:var(--accent);color:var(--paper-light)}
+  a{color:var(--accent-deep);text-decoration:none;border-bottom:1px solid rgba(139,79,13,0.3);transition:color .2s,border-color .2s}
+  a:hover{color:var(--ink);border-color:var(--ink)}
+  img{max-width:100%;display:block}
+
+  .doc{max-width:1180px;margin:0 auto;padding:0 64px}
+  @media (max-width:720px){.doc{padding:0 24px}}
+
+  /* Top bar */
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:28px 0;font-family:var(--mono);font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--hair-soft)}
+  .topbar .dot{display:inline-block;width:6px;height:6px;background:var(--crimson);border-radius:50%;margin-right:8px;vertical-align:middle}
+
+  /* ─────────── COVER ─────────── */
+  .cover{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;padding:48px 0 48px;position:relative}
+  .cover-head{display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
+  .cover-head .left img{height:74px;width:auto}
+  .cover-head .right{text-align:right;font-family:var(--mono);font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);line-height:1.7}
+  .cover-head .right .ref{color:var(--ink);margin-top:2px}
+
+  .cover h1{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(48px,7.6vw,112px);
+    line-height:0.96;
+    letter-spacing:-0.045em;
+    margin-top:96px;
+  }
+  .cover h1 .italic{font-style:italic;color:var(--crimson-deep)}
+  .cover h1 .small{display:block;font-size:0.34em;line-height:1.25;margin-top:24px;color:var(--ink-soft);letter-spacing:-0.005em;max-width:18ch}
+  .cover .lede{margin-top:42px;max-width:600px;font-size:18px;line-height:1.6;color:var(--ink-soft)}
+  .cover .lede strong{color:var(--ink);font-weight:500}
+
+  .cover-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:1px solid var(--hair);padding-top:24px;margin-top:64px;font-size:13px}
+  .cover-meta dt{font-family:var(--mono);text-transform:uppercase;letter-spacing:0.14em;font-size:10px;color:var(--muted);margin-bottom:8px}
+  .cover-meta dd{font-family:var(--display);font-size:18px;font-weight:550;line-height:1.3;color:var(--ink);letter-spacing:-0.022em}
+  .cover-meta dd .sub{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:0.08em;color:var(--muted);margin-top:4px}
+  @media (max-width:720px){.cover-meta{grid-template-columns:repeat(2,1fr);gap:20px}}
+
+  /* powered-by strip */
+  .powered{margin-top:48px;display:flex;align-items:center;gap:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted)}
+  .powered img{height:22px;width:auto;opacity:0.95}
+  .powered .bar{flex:1;height:1px;background:var(--hair)}
+
+  /* ─────────── SECTIONS ─────────── */
+  section{padding:104px 0;border-top:1px solid var(--hair);position:relative}
+  .sec-label{display:flex;align-items:baseline;gap:18px;margin-bottom:36px}
+  .sec-num{font-family:var(--mono);font-size:11px;letter-spacing:0.18em;color:var(--crimson-deep)}
+  .sec-kicker{font-family:var(--mono);text-transform:uppercase;letter-spacing:0.2em;font-size:11px;color:var(--muted)}
+  .sec-title{font-family:var(--display);font-size:clamp(32px,4.2vw,54px);line-height:1.08;letter-spacing:-0.038em;font-weight:600;max-width:920px}
+  .sec-title em{color:var(--crimson-deep);font-style:italic}
+  .sec-sub{margin-top:24px;max-width:700px;font-size:18px;color:var(--ink-soft);line-height:1.6}
+
+  /* Index / TOC */
+  .index{margin-top:56px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+  .index a{display:grid;grid-template-columns:60px 1fr auto;gap:32px;padding:18px 4px;align-items:baseline;border-bottom:1px solid var(--hair-soft);border:none;color:var(--ink);font-family:var(--display);font-size:20px;font-weight:500;letter-spacing:-0.02em;transition:background .2s,padding .2s}
+  .index a:last-child{border-bottom:none}
+  .index a:hover{background:var(--paper-deep);padding-left:14px}
+  .index a .n{font-family:var(--mono);font-size:11px;letter-spacing:0.18em;color:var(--accent-deep)}
+  .index a .pg{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;color:var(--muted)}
+
+  /* Two-column body */
+  .two{display:grid;grid-template-columns:1fr 2fr;gap:80px;margin-top:48px}
+  .two .side{font-family:var(--mono);font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);padding-top:8px}
+  .prose p{margin-bottom:18px;font-size:17px;line-height:1.7;color:var(--ink-soft);max-width:62ch}
+  .prose p strong{color:var(--ink);font-weight:500}
+  .lead-num{font-family:var(--display);font-weight:600;color:var(--crimson);font-size:1.15em;letter-spacing:-0.03em}
+  @media (max-width:820px){.two{grid-template-columns:1fr;gap:24px}}
+
+  /* Modules grid (uses real Odoo icons) */
+  .modules{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair)}
+  .mod{background:var(--paper-light);padding:28px 26px;display:grid;grid-template-columns:48px 1fr;gap:18px;align-items:flex-start;min-height:160px}
+  .mod .ico{width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--hair-soft);border-radius:10px;padding:8px}
+  .mod .ico img{width:100%;height:100%;object-fit:contain}
+  .mod h4{font-family:var(--display);font-size:20px;font-weight:550;letter-spacing:-0.022em;margin-bottom:6px}
+  .mod .by{font-family:var(--mono);font-size:9.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+  .mod p{font-size:13.5px;color:var(--muted);line-height:1.55}
+  @media (max-width:820px){.modules{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.modules{grid-template-columns:1fr}}
+
+  /* Why Odoo — pillars */
+  .why-odoo{display:flex;align-items:center;gap:14px;margin-top:36px;font-family:var(--mono);font-size:10.5px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+  .why-odoo img{height:32px;width:auto}
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hair);margin-top:32px;border:1px solid var(--hair)}
+  .pillar{background:var(--paper-light);padding:30px 24px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+  .pillar .ix{font-family:var(--mono);font-size:10px;letter-spacing:0.18em;color:var(--accent-deep)}
+  .pillar h5{font-family:var(--display);font-size:22px;font-weight:550;line-height:1.2;margin-top:auto;letter-spacing:-0.022em}
+  .pillar p{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5}
+  @media (max-width:900px){.pillars{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.pillars{grid-template-columns:1fr}}
+
+  /* ─────────── PACKAGES ─────────── */
+  .packages{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .pkg{background:var(--paper-light);border:1px solid var(--hair);padding:44px 40px 40px;position:relative;display:flex;flex-direction:column}
+  .pkg.featured{background:var(--ink);color:var(--paper-light);border-color:var(--ink)}
+  .pkg .ribbon{font-family:var(--mono);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .pkg.featured .ribbon{color:var(--gold)}
+  .pkg .ribbon::before{content:"";display:inline-block;width:24px;height:1px;background:var(--accent)}
+  .pkg.featured .ribbon::before{background:var(--gold)}
+  .pkg h3{font-family:var(--display);font-size:36px;font-weight:600;line-height:1.08;letter-spacing:-0.038em;margin-bottom:10px}
+  .pkg h3 em{font-style:italic;color:var(--crimson-deep)}
+  .pkg.featured h3 em{color:var(--gold)}
+  .pkg .pkg-desc{font-size:15px;color:var(--muted);line-height:1.55;max-width:40ch}
+  .pkg.featured .pkg-desc{color:#C7BFB2}
+
+  .pkg-mods{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
+  .pkg-mods .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;background:#fff;border:1px solid var(--hair-soft);border-radius:999px;font-size:11.5px;font-family:var(--mono);letter-spacing:0.06em;color:var(--ink-soft)}
+  .pkg.featured .pkg-mods .chip{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.12);color:#E5DECF}
+  .pkg-mods .chip img{width:18px;height:18px;background:#fff;border-radius:4px;padding:1px}
+
+  .price{margin:32px 0 28px;padding:24px 0 22px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);display:flex;align-items:baseline;gap:14px}
+  .pkg.featured .price{border-color:#3A332C}
+  .price .amt{font-family:var(--display);font-size:68px;line-height:1;letter-spacing:-0.05em;font-weight:600;font-feature-settings:"tnum","ss01"}
+  .price .cur{font-family:var(--mono);font-size:13px;letter-spacing:0.14em;color:var(--muted)}
+  .pkg.featured .price .cur{color:#9C9388}
+
+  .pkg ul{list-style:none;margin-bottom:24px}
+  .pkg ul li{padding:11px 0;border-bottom:1px dashed var(--hair-soft);font-size:14.5px;display:flex;gap:12px;align-items:flex-start}
+  .pkg.featured ul li{border-bottom-color:#3A332C}
+  .pkg ul li::before{content:"";flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:8px}
+  .pkg.featured ul li::before{background:var(--gold)}
+  .pkg ul li strong{font-weight:500;color:var(--ink)}
+  .pkg.featured ul li strong{color:var(--paper-light)}
+  .pkg ul li span{color:var(--muted);display:block;font-size:13px;margin-top:2px}
+  .pkg.featured ul li span{color:#9C9388}
+  .pkg .seal{font-family:var(--sans);font-size:13.5px;color:var(--muted);margin-top:auto;padding-top:8px;line-height:1.55}
+  .pkg.featured .seal{color:#C7BFB2}
+  @media (max-width:820px){.packages{grid-template-columns:1fr}}
+
+  /* Custom feature highlight */
+  .spotlight{margin-top:64px;background:var(--paper-light);border:1px solid var(--hair);padding:44px;display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center}
+  .spotlight .badge{font-family:var(--display);font-size:72px;line-height:1;color:var(--crimson);letter-spacing:-0.02em;font-weight:300}
+  .spotlight h4{font-family:var(--display);font-size:28px;font-weight:600;letter-spacing:-0.035em;margin-bottom:10px}
+  .spotlight p{font-size:15.5px;color:var(--ink-soft);line-height:1.65;max-width:60ch}
+  .spotlight .by{font-family:var(--mono);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+  .spotlight .seal-2{text-align:center;border-left:1px solid var(--hair);padding-left:40px;font-family:var(--sans);color:var(--muted);font-size:13px;line-height:1.5}
+  .spotlight .seal-2 strong{display:block;font-family:var(--display);font-weight:600;color:var(--crimson);font-size:28px;margin-bottom:6px;letter-spacing:-0.03em}
+  @media (max-width:820px){.spotlight{grid-template-columns:1fr;padding:32px;gap:16px}.spotlight .seal-2{border-left:none;border-top:1px solid var(--hair);padding:24px 0 0;text-align:left}}
+
+  /* Comparison */
+  .compare{margin-top:56px;border:1px solid var(--hair);background:var(--paper-light)}
+  .compare table{width:100%;border-collapse:collapse;font-size:14.5px}
+  .compare thead th{font-family:var(--mono);font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);padding:20px 24px;text-align:left;border-bottom:1px solid var(--hair);background:transparent;vertical-align:bottom}
+  .compare thead th:nth-child(2),.compare thead th:nth-child(3){text-align:center;width:22%}
+  .compare thead th .pname{font-family:var(--display);text-transform:none;font-size:18px;font-weight:600;letter-spacing:-0.025em;color:var(--ink);display:block;margin-top:6px}
+  .compare thead th .pprice{font-family:var(--display);font-size:14px;font-weight:500;color:var(--accent-deep);display:block;margin-top:4px;letter-spacing:0;font-feature-settings:"tnum"}
+  .compare tbody td{padding:14px 24px;border-bottom:1px solid var(--hair-soft);vertical-align:middle}
+  .compare tbody td:first-child{font-family:var(--display);font-size:15.5px;font-weight:500;color:var(--ink);letter-spacing:-0.015em}
+  .compare tbody td:first-child .row-ico{display:inline-block;width:24px;height:24px;vertical-align:middle;margin-right:12px;background:#fff;border-radius:5px;border:1px solid var(--hair-soft);padding:3px}
+  .compare tbody td:first-child .row-ico img{width:100%;height:100%;object-fit:contain}
+  .compare tbody td:nth-child(2),.compare tbody td:nth-child(3){text-align:center;font-family:var(--mono);font-size:13px;color:var(--ink-soft)}
+  .compare tbody tr:last-child td{border-bottom:none}
+  .check{color:var(--crimson-deep);font-family:var(--serif);font-size:22px;font-style:italic}
+  .dash{color:var(--hair);font-family:var(--mono);font-size:18px}
+
+  /* Timeline */
+  .timeline{margin-top:56px;display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+  .timeline::before{content:"";position:absolute;top:42px;left:8%;right:8%;height:1px;background:var(--hair)}
+  .step{padding:0 18px;text-align:center;position:relative}
+  .step .week{font-family:var(--mono);font-size:10.5px;letter-spacing:0.16em;color:var(--crimson-deep);text-transform:uppercase;margin-bottom:20px}
+  .step .node{width:20px;height:20px;border-radius:50%;background:var(--paper);border:2px solid var(--crimson);margin:0 auto 24px;position:relative;z-index:1}
+  .step h5{font-family:var(--display);font-size:20px;font-weight:550;line-height:1.2;margin-bottom:8px;letter-spacing:-0.022em}
+  .step p{font-size:13px;color:var(--muted);line-height:1.5}
+  @media (max-width:820px){.timeline{grid-template-columns:1fr;gap:0}.timeline::before{display:none}.step{padding:16px 0;border-bottom:1px solid var(--hair-soft);text-align:left;display:grid;grid-template-columns:80px 1fr;gap:16px;align-items:start}.step .node{display:none}.step .week{margin-bottom:0;padding-top:4px}.step h5{margin-bottom:4px}}
+
+  /* Investment summary */
+  .invest{margin-top:56px;border:1px solid var(--hair);background:var(--paper-light)}
+  .invest .row{display:grid;grid-template-columns:auto 1fr auto;gap:28px;padding:30px 36px;align-items:center;border-bottom:1px solid var(--hair-soft)}
+  .invest .row:last-child{border-bottom:none}
+  .invest .row .lab{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent-deep)}
+  .invest .row h4{font-family:var(--display);font-size:22px;font-weight:550;letter-spacing:-0.025em}
+  .invest .row h4 span{display:block;font-size:13.5px;color:var(--muted);font-family:var(--sans);margin-top:4px;letter-spacing:0}
+  .invest .row .amount{font-family:var(--display);font-size:42px;letter-spacing:-0.04em;font-weight:600;font-feature-settings:"tnum","ss01"}
+  .invest .row .amount sub{font-family:var(--mono);font-size:11px;letter-spacing:0.14em;color:var(--muted);margin-left:6px;vertical-align:baseline}
+
+  /* Not included note */
+  .excl{margin-top:48px;padding:36px 40px;border:1px dashed var(--crimson);background:rgba(183,32,42,0.03)}
+  .excl h4{font-family:var(--display);font-size:24px;font-weight:600;margin-bottom:12px;letter-spacing:-0.028em}
+  .excl h4 em{color:var(--crimson-deep);font-style:italic}
+  .excl > p{font-size:14.5px;color:var(--ink-soft);line-height:1.6;max-width:74ch}
+  .excl ul{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none}
+  .excl ul li{font-size:13.5px;color:var(--ink-soft);padding-left:18px;position:relative;line-height:1.55}
+  .excl ul li::before{content:"—";position:absolute;left:0;color:var(--crimson)}
+  .excl ul li strong{display:block;font-family:var(--display);font-size:16px;font-weight:600;color:var(--ink);margin-bottom:4px;letter-spacing:-0.02em}
+  @media (max-width:720px){.excl ul{grid-template-columns:1fr}}
+
+  /* Terms */
+  .terms{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);margin-top:56px}
+  .term{background:var(--paper-light);padding:34px 28px}
+  .term .lab{font-family:var(--mono);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .term .val{font-family:var(--display);font-size:20px;font-weight:500;line-height:1.35;letter-spacing:-0.022em}
+  .term .val em{font-style:italic;color:var(--crimson-deep)}
+  @media (max-width:720px){.terms{grid-template-columns:1fr}}
+
+  /* About Centrix Plus */
+  .about{margin-top:64px;display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start}
+  .about .label{font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+  .about h3{font-family:var(--display);font-size:30px;font-weight:600;letter-spacing:-0.035em;margin-bottom:18px}
+  .about p{font-size:15.5px;color:var(--ink-soft);line-height:1.7;margin-bottom:14px;max-width:60ch}
+  .about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px;padding-top:24px;border-top:1px solid var(--hair-soft)}
+  .about-stats .stat .v{font-family:var(--display);font-size:32px;font-weight:600;letter-spacing:-0.035em;color:var(--crimson-deep)}
+  .about-stats .stat .l{font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+  @media (max-width:820px){.about{grid-template-columns:1fr;gap:20px}}
+
+  /* Closing / signature */
+  .closing{padding:130px 0 80px;text-align:center;border-top:1px solid var(--hair);position:relative}
+  .closing .stamp{font-family:var(--mono);font-size:11px;color:var(--crimson-deep);margin-bottom:30px;letter-spacing:0.2em;text-transform:uppercase}
+  .closing h2{font-family:var(--display);font-weight:600;font-size:clamp(36px,5vw,64px);line-height:1.08;letter-spacing:-0.045em;max-width:880px;margin:0 auto}
+  .closing h2 em{color:var(--crimson-deep);font-style:italic}
+  .closing .cta{margin-top:48px;display:inline-flex;align-items:center;gap:14px;padding:18px 32px;background:var(--ink);color:var(--paper-light);font-family:var(--mono);text-transform:uppercase;letter-spacing:0.18em;font-size:12px;border:none}
+  .closing .cta:hover{background:var(--crimson-deep);color:var(--paper-light)}
+
+  .signature{margin-top:96px;display:grid;grid-template-columns:1fr 1fr;gap:64px;text-align:left}
+  .sig-block .lab{font-family:var(--mono);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:64px}
+  .sig-block .logo-slot{height:48px;display:flex;align-items:center;margin-bottom:24px}
+  .sig-block .logo-slot img{height:100%;width:auto;opacity:0.9}
+  .sig-block .line{border-top:1px solid var(--ink);padding-top:10px}
+  .sig-block .line .name{font-family:var(--display);font-size:18px;font-weight:550;letter-spacing:-0.02em}
+  .sig-block .line .role{font-size:13px;color:var(--muted);margin-top:2px}
+  @media (max-width:720px){.signature{grid-template-columns:1fr;gap:48px}}
+
+  /* Footer */
+  footer{padding:40px 0 56px;border-top:1px solid var(--hair);display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:center;font-family:var(--mono);font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)}
+  footer .center{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--ink);text-transform:none;letter-spacing:-0.005em}
+  footer .right{text-align:right}
+  @media (max-width:720px){footer{grid-template-columns:1fr;text-align:center}footer .right{text-align:center}}
+
+  /* Print */
+  @media print{
+    body{background:#fff}
+    .cover{min-height:100vh}
+    section{page-break-inside:avoid;padding:60px 0}
+    .closing .cta{display:none}
+    .topbar{display:none}
+    .index a:hover{background:transparent;padding-left:4px}
+  }
+</style>
+</head>
+<body>
+
+<div class="doc">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <span><span class="dot"></span>Confidential Proposal · Centrix Plus × Mujezat Al-Shifa</span>
+    <span>Ref · CXP / MJZ / 2026·001</span>
+  </div>
+
+  <!-- ─────────── COVER ─────────── -->
+  <header class="cover">
+
+    <div class="cover-head">
+      <div class="left">
+        <img src="assets/mujeza_logo.png" alt="Mujezat Al-Shifa — Apitherapy" />
+      </div>
+      <div class="right">
+        <div>Issued · 11 May 2026</div>
+        <div class="ref">CXP / MJZ / 2026 · 001</div>
+        <div>Valid 30 Days</div>
+      </div>
+    </div>
+
+    <div>
+      <h1>
+        Odoo<span class="italic"> Enterprise</span><br/>
+        Implementation
+        <span class="small">A unified operations platform — prepared for Mujezat Al-Shifa.</span>
+      </h1>
+      <p class="lede">
+        A two-part engagement designed for <strong>Mujezat Al-Shifa</strong> — beginning with a precision café Point-of-Sale, and extending into a fully integrated back-office covering finance, inventory, purchasing, light manufacturing, and HR.
+      </p>
+
+      <div class="powered">
+        <span>Built on</span>
+        <img src="assets/odoo_logo.png" alt="Odoo" />
+        <span>Enterprise · Implemented by Centrix Plus</span>
+        <span class="bar"></span>
+      </div>
+    </div>
+
+    <dl class="cover-meta">
+      <div>
+        <dt>Prepared For</dt>
+        <dd>Mujezat Al-Shifa<span class="sub">mujeza.com · Kuwait</span></dd>
+      </div>
+      <div>
+        <dt>Prepared By</dt>
+        <dd>Centrix Plus<span class="sub">burhan@centrixplus.com</span></dd>
+      </div>
+      <div>
+        <dt>Engagement</dt>
+        <dd>Odoo Implementation<span class="sub">POS · ERP · HR</span></dd>
+      </div>
+      <div>
+        <dt>Currency</dt>
+        <dd>Kuwaiti Dinar<span class="sub">KWD · One-time fees</span></dd>
+      </div>
+    </dl>
+  </header>
+
+  <!-- ─────────── INDEX ─────────── -->
+  <section id="contents">
+    <div class="sec-label">
+      <span class="sec-num">·</span>
+      <span class="sec-kicker">Contents</span>
+    </div>
+    <h2 class="sec-title">What you'll find <em>inside</em>.</h2>
+
+    <nav class="index">
+      <a href="#summary"><span class="n">01</span><span>Executive Summary</span><span class="pg">p. 03</span></a>
+      <a href="#needs"><span class="n">02</span><span>Understanding Mujezat Al-Shifa</span><span class="pg">p. 04</span></a>
+      <a href="#why"><span class="n">03</span><span>Why Odoo Enterprise</span><span class="pg">p. 05</span></a>
+      <a href="#packages"><span class="n">04</span><span>The Engagement — Two Packages</span><span class="pg">p. 06</span></a>
+      <a href="#compare"><span class="n">05</span><span>At a Glance — Comparison</span><span class="pg">p. 08</span></a>
+      <a href="#timeline"><span class="n">06</span><span>Implementation Approach &amp; Timeline</span><span class="pg">p. 09</span></a>
+      <a href="#invest"><span class="n">07</span><span>Investment Summary</span><span class="pg">p. 10</span></a>
+      <a href="#terms"><span class="n">08</span><span>Engagement Terms</span><span class="pg">p. 11</span></a>
+      <a href="#partner"><span class="n">09</span><span>About Centrix Plus</span><span class="pg">p. 12</span></a>
+    </nav>
+  </section>
+
+  <!-- ─────────── 01 EXECUTIVE SUMMARY ─────────── -->
+  <section id="summary">
+    <div class="sec-label">
+      <span class="sec-num">01</span>
+      <span class="sec-kicker">Executive Summary</span>
+    </div>
+    <h2 class="sec-title">A platform that grows with the <em>café</em> — and the business behind it.</h2>
+
+    <div class="two">
+      <div class="side">In Brief</div>
+      <div class="prose">
+        <p>
+          <span class="lead-num">M</span>ujezat Al-Shifa is preparing to run its café operations on a single, dependable platform — one that turns every order, ingredient, invoice, and employee record into a connected line of information.
+        </p>
+        <p>
+          This proposal lays out two clear paths forward. <strong>Package One</strong> delivers a fully configured Odoo Point-of-Sale tailored to café service — installed, trained, and ready to take its first order. <strong>Package Two</strong> extends that foundation into a complete operating system: financials, inventory, purchasing, light manufacturing for recipes, and the essentials of HR.
+        </p>
+        <p>
+          Either path is built on <strong>Odoo Enterprise</strong>, the platform trusted by hundreds of thousands of growing businesses worldwide. Either path is ready to scale the day Mujezat Al-Shifa needs it to.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── 02 UNDERSTANDING ─────────── -->
+  <section id="needs">
+    <div class="sec-label">
+      <span class="sec-num">02</span>
+      <span class="sec-kicker">Understanding Mujezat Al-Shifa</span>
+    </div>
+    <h2 class="sec-title">Six operational realities, <em>one</em> connected system.</h2>
+    <p class="sec-sub">Based on the requirements identified by the Mujezat Al-Shifa team — each is addressed by a dedicated Odoo Enterprise module within the proposed scope.</p>
+
+    <div class="modules">
+      <div class="mod">
+        <div class="ico"><img src="assets/odoo_point_of_sale.svg" alt="Odoo POS" /></div>
+        <div>
+          <div class="by">Module · Point of Sale</div>
+          <h4>Café Point of Sale</h4>
+          <p>Fast-service screens, table layout, kitchen routing, and receipts configured for café operations.</p>
+        </div>
+      </div>
+      <div class="mod">
+        <div class="ico"><img src="assets/odoo_account.svg" alt="Odoo Accounting" /></div>
+        <div>
+          <div class="by">Module · Accounting</div>
+          <h4>Financial Accounting</h4>
+          <p>Chart of accounts, journals, tax handling, and the reports that tell the real story of the business.</p>
+        </div>
+      </div>
+      <div class="mod">
+        <div class="ico"><img src="assets/odoo_stock.svg" alt="Odoo Inventory" /></div>
+        <div>
+          <div class="by">Module · Inventory</div>
+          <h4>Inventory Management</h4>
+          <p>Real-time stock for raw ingredients and finished goods, with reorder rules to prevent stockouts.</p>
+        </div>
+      </div>
+      <div class="mod">
+        <div class="ico"><img src="assets/odoo_mrp.svg" alt="Odoo Manufacturing" /></div>
+        <div>
+          <div class="by">Module · Manufacturing</div>
+          <h4>Recipes &amp; BoM</h4>
+          <p>Bills of materials for menu items so every drink and dish automatically deducts the right ingredients.</p>
+        </div>
+      </div>
+      <div class="mod">
+        <div class="ico"><img src="assets/odoo_purchase.svg" alt="Odoo Purchase" /></div>
+        <div>
+          <div class="by">Module · Purchase</div>
+          <h4>Purchase Workflow</h4>
+          <p>Requests for quotation, vendor records, purchase orders, and a clean trail from order to payment.</p>
+        </div>
+      </div>
+      <div class="mod">
+        <div class="ico"><img src="assets/odoo_hr.svg" alt="Odoo HR" /></div>
+        <div>
+          <div class="by">Module · Employees</div>
+          <h4>Essential HR</h4>
+          <p>Employee directory, contracts, departments, attendance — the lightweight structure a growing team needs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── 03 WHY ODOO ─────────── -->
+  <section id="why">
+    <div class="sec-label">
+      <span class="sec-num">03</span>
+      <span class="sec-kicker">Why Odoo Enterprise</span>
+    </div>
+    <h2 class="sec-title">One platform. <em>Every</em> department. No glue code.</h2>
+
+    <div class="why-odoo">
+      <span>Powered by</span>
+      <img src="assets/odoo_logo.png" alt="Odoo" />
+      <span>Enterprise Edition · 7M+ users · 120+ countries</span>
+    </div>
+
+    <p class="sec-sub" style="margin-top:24px">Most operators stitch together three or four disconnected tools. Odoo replaces them with a single, integrated suite — built modularly, so Mujezat Al-Shifa pays only for what it uses, and adds more when ready.</p>
+
+    <div class="pillars">
+      <div class="pillar">
+        <span class="ix">A · 01</span>
+        <h5>Truly Integrated</h5>
+        <p>Selling a coffee in the POS deducts beans in Inventory and posts revenue to Accounting — automatically.</p>
+      </div>
+      <div class="pillar">
+        <span class="ix">A · 02</span>
+        <h5>GCC-Ready</h5>
+        <p>Arabic interface, multi-currency support, and accounting structures aligned with Kuwait and the Gulf.</p>
+      </div>
+      <div class="pillar">
+        <span class="ix">A · 03</span>
+        <h5>Built to Scale</h5>
+        <p>From one café to a chain of branches with central purchasing and consolidated reporting.</p>
+      </div>
+      <div class="pillar">
+        <span class="ix">A · 04</span>
+        <h5>Always Improving</h5>
+        <p>Enterprise releases ship each year with new functionality and ongoing security updates.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── 04 PACKAGES ─────────── -->
+  <section id="packages">
+    <div class="sec-label">
+      <span class="sec-num">04</span>
+      <span class="sec-kicker">The Engagement</span>
+    </div>
+    <h2 class="sec-title">Two paths forward — <em>chosen</em> by Mujezat Al-Shifa, not bundled by default.</h2>
+    <p class="sec-sub">Both packages share the same implementation discipline: discovery, configuration, training, and a supported go-live. The difference is scope.</p>
+
+    <div class="packages">
+
+      <!-- Package One -->
+      <div class="pkg">
+        <div class="ribbon">Package One — Foundation</div>
+        <h3>The Café <em>POS</em><br/>Setup</h3>
+        <p class="pkg-desc">A precision Point-of-Sale built around how a café actually runs — fast, reliable, and ready on day one.</p>
+
+        <div class="pkg-mods">
+          <span class="chip"><img src="assets/odoo_point_of_sale.svg" alt=""/>Point of Sale</span>
+        </div>
+
+        <div class="price">
+          <span class="amt">1,500</span>
+          <span class="cur">KWD · One-time</span>
+        </div>
+
+        <ul>
+          <li><div><strong>Odoo POS module setup</strong><span>End-to-end installation and configuration of the Point-of-Sale module.</span></div></li>
+          <li><div><strong>Café-specific configuration</strong><span>Floor &amp; table layout, order types, kitchen display routing.</span></div></li>
+          <li><div><strong>Menu &amp; product catalog</strong><span>Categories, modifiers, combos, and pricing structures loaded.</span></div></li>
+          <li><div><strong>Receipt &amp; branding</strong><span>Mujezat Al-Shifa branded receipts, bilingual where needed.</span></div></li>
+          <li><div><strong>Payment methods</strong><span>Cash, KNET, card, and split-payment handling.</span></div></li>
+          <li><div><strong>Smart Menu logic (Custom)</strong><span>Auto-add favorite items and automatically hide unavailable products in real time.</span></div></li>
+          <li><div><strong>Staff training</strong><span>On-site sessions for cashiers, baristas, and supervisors.</span></div></li>
+          <li><div><strong>Go-live support</strong><span>Hands-on support through the first operating week.</span></div></li>
+        </ul>
+
+        <p class="seal">Ideal for launching quickly with just POS, then layering in back-office modules over time.</p>
+      </div>
+
+      <!-- Package Two -->
+      <div class="pkg featured">
+        <div class="ribbon">Package Two — Recommended</div>
+        <h3>The Integrated <em>Business</em> Suite</h3>
+        <p class="pkg-desc">Everything in Package One — plus the financial, operational, and people systems that turn a café into a managed business.</p>
+
+        <div class="pkg-mods">
+          <span class="chip"><img src="assets/odoo_point_of_sale.svg" alt=""/>POS</span>
+          <span class="chip"><img src="assets/odoo_account.svg" alt=""/>Accounting</span>
+          <span class="chip"><img src="assets/odoo_stock.svg" alt=""/>Inventory</span>
+          <span class="chip"><img src="assets/odoo_purchase.svg" alt=""/>Purchase</span>
+          <span class="chip"><img src="assets/odoo_mrp.svg" alt=""/>Manufacturing</span>
+          <span class="chip"><img src="assets/odoo_hr.svg" alt=""/>HR</span>
+        </div>
+
+        <div class="price">
+          <span class="amt">2,500</span>
+          <span class="cur">KWD · One-time</span>
+        </div>
+
+        <ul>
+          <li><div><strong>Everything in Package One</strong><span>Full café POS, Smart Menu logic, training, and supported go-live.</span></div></li>
+          <li><div><strong>Financial Accounting</strong><span>Chart of accounts, journals, tax setup, P&amp;L and balance sheet reporting.</span></div></li>
+          <li><div><strong>Inventory Management</strong><span>Multi-location stock, reorder rules, lot tracking, and live valuation.</span></div></li>
+          <li><div><strong>Purchase Management</strong><span>Vendor records, RFQs, purchase orders, and bill matching.</span></div></li>
+          <li><div><strong>Manufacturing — Recipes &amp; BoM</strong><span>Menu items mapped to ingredients for accurate cost &amp; auto-deduction.</span></div></li>
+          <li><div><strong>Basic HR</strong><span>Employee directory, contracts, departments, and attendance basics.</span></div></li>
+          <li><div><strong>Cross-module workflows</strong><span>One sale flows POS → Inventory → Accounting → Reports.</span></div></li>
+          <li><div><strong>Extended training</strong><span>Role-based sessions for finance, store, and management users.</span></div></li>
+        </ul>
+
+        <p class="seal">Recommended for Mujezat Al-Shifa given the operational scope already identified.</p>
+      </div>
+
+    </div>
+
+    <!-- Custom spotlight -->
+    <div class="spotlight">
+      <div class="badge">✦</div>
+      <div>
+        <div class="by">Included — Custom Build</div>
+        <h4>Smart Menu logic — built for Mujezat Al-Shifa.</h4>
+        <p>Two custom behaviors are built into the POS in <strong>both packages</strong>: <strong>one-tap auto-add</strong> for the items the team rings up most often, and <strong>automatic hiding</strong> of any product that is out of stock or marked unavailable. Less friction at the counter, fewer apologies to customers.</p>
+      </div>
+      <div class="seal-2">
+        <strong>0 KWD</strong>
+        Included in<br/>both packages
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── 05 AT A GLANCE ─────────── -->
+  <section id="compare">
+    <div class="sec-label">
+      <span class="sec-num">05</span>
+      <span class="sec-kicker">At a Glance</span>
+    </div>
+    <h2 class="sec-title">What's <em>in</em>, side by side.</h2>
+
+    <div class="compare">
+      <table>
+        <thead>
+          <tr>
+            <th>Module / Capability
+              <span class="pname">Scope of Work</span>
+            </th>
+            <th>Package One
+              <span class="pname">Café POS</span>
+              <span class="pprice">1,500 KWD</span>
+            </th>
+            <th>Package Two
+              <span class="pname">Integrated Suite</span>
+              <span class="pprice">2,500 KWD</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="row-ico"><img src="assets/odoo_point_of_sale.svg" alt=""/></span>Odoo POS — Café configuration</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td><span class="row-ico"><img src="assets/odoo_point_of_sale.svg" alt=""/></span>Smart Menu — auto-add &amp; hide unavailable</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td><span class="row-ico"><img src="assets/odoo_point_of_sale.svg" alt=""/></span>Receipt &amp; payment configuration</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td><span class="row-ico"><img src="assets/odoo_point_of_sale.svg" alt=""/></span>Staff training &amp; go-live</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td><span class="row-ico"><img src="assets/odoo_account.svg" alt=""/></span>Financial Accounting</td><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td><span class="row-ico"><img src="assets/odoo_stock.svg" alt=""/></span>Inventory Management</td><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td><span class="row-ico"><img src="assets/odoo_purchase.svg" alt=""/></span>Purchase Management</td><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td><span class="row-ico"><img src="assets/odoo_mrp.svg" alt=""/></span>Manufacturing — Recipes &amp; BoM</td><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td><span class="row-ico"><img src="assets/odoo_hr.svg" alt=""/></span>Basic HR</td><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td><span class="row-ico" style="background:var(--crimson);border-color:var(--crimson);padding:0;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-family:var(--serif);font-style:italic;font-size:14px">✦</span>Cross-module workflows &amp; reports</td><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ─────────── 06 APPROACH ─────────── -->
+  <section id="timeline">
+    <div class="sec-label">
+      <span class="sec-num">06</span>
+      <span class="sec-kicker">Implementation Approach</span>
+    </div>
+    <h2 class="sec-title">A measured, five-stage rollout.</h2>
+    <p class="sec-sub">Indicative timeline. Package One typically completes in two to three weeks; Package Two in four to five.</p>
+
+    <div class="timeline">
+      <div class="step">
+        <div class="week">Week 01</div>
+        <div class="node"></div>
+        <h5>Discovery</h5>
+        <p>Workshops to lock requirements, menu data, chart of accounts, and team roles.</p>
+      </div>
+      <div class="step">
+        <div class="week">Week 02</div>
+        <div class="node"></div>
+        <h5>Configuration</h5>
+        <p>System setup, module activation, branding, and custom Smart Menu logic.</p>
+      </div>
+      <div class="step">
+        <div class="week">Week 03</div>
+        <div class="node"></div>
+        <h5>Data &amp; Recipes</h5>
+        <p>Product catalog, vendors, opening balances, and BoM for menu items loaded.</p>
+      </div>
+      <div class="step">
+        <div class="week">Week 04</div>
+        <div class="node"></div>
+        <h5>Training</h5>
+        <p>Role-based training: counter staff, store, accounting, and management.</p>
+      </div>
+      <div class="step">
+        <div class="week">Week 05</div>
+        <div class="node"></div>
+        <h5>Go-Live</h5>
+        <p>Cutover, on-site presence on opening day, and a structured hand-over.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── 07 INVESTMENT ─────────── -->
+  <section id="invest">
+    <div class="sec-label">
+      <span class="sec-num">07</span>
+      <span class="sec-kicker">Investment Summary</span>
+    </div>
+    <h2 class="sec-title">Transparent pricing. <em>No</em> surprises.</h2>
+
+    <div class="invest">
+      <div class="row">
+        <span class="lab">Option A</span>
+        <h4>Package One — Café POS Setup<span>POS module, café configuration, Smart Menu, training, and go-live.</span></h4>
+        <span class="amount">1,500<sub>KWD</sub></span>
+      </div>
+      <div class="row">
+        <span class="lab">Option B · Recommended</span>
+        <h4>Package Two — Integrated Business Suite<span>Package One + Finance, Inventory, Purchase, Manufacturing (BoM) &amp; Basic HR.</span></h4>
+        <span class="amount">2,500<sub>KWD</sub></span>
+      </div>
+    </div>
+
+    <!-- Exclusions -->
+    <div class="excl">
+      <h4>Important — <em>Not Included</em> in This Quotation</h4>
+      <p>
+        The figures above cover implementation services delivered by Centrix Plus. The following items are paid directly by the client and are <strong>not part of this engagement</strong>:
+      </p>
+      <ul>
+        <li><strong>Odoo Enterprise User Licenses</strong>Paid annually to Odoo S.A. Priced per user. Exact count confirmed during discovery.</li>
+        <li><strong>Server Hosting Infrastructure</strong>Cloud server or on-premise hosting procured separately. Centrix Plus will advise on sizing.</li>
+        <li><strong>Hardware &amp; Peripherals</strong>POS terminals, receipt printers, cash drawers, scanners, and network equipment sourced by the client.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ─────────── 08 TERMS ─────────── -->
+  <section id="terms">
+    <div class="sec-label">
+      <span class="sec-num">08</span>
+      <span class="sec-kicker">Engagement Terms</span>
+    </div>
+    <h2 class="sec-title">Clean, fair, and built for trust.</h2>
+
+    <div class="terms">
+      <div class="term">
+        <div class="lab">Payment Schedule</div>
+        <div class="val"><em>50%</em> on signing<br/><em>50%</em> on go-live</div>
+      </div>
+      <div class="term">
+        <div class="lab">Proposal Validity</div>
+        <div class="val"><em>30 days</em><br/>from date of issue</div>
+      </div>
+      <div class="term">
+        <div class="lab">Post Go-Live Support</div>
+        <div class="val"><em>14 days</em> hyper-care<br/>included free of charge</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── 09 ABOUT ─────────── -->
+  <section id="partner">
+    <div class="sec-label">
+      <span class="sec-num">09</span>
+      <span class="sec-kicker">About Your Partner</span>
+    </div>
+    <h2 class="sec-title">Centrix <em>Plus</em>.</h2>
+
+    <div class="about">
+      <div class="label">Partner Snapshot</div>
+      <div>
+        <h3>Implementation partners for ambitious GCC businesses.</h3>
+        <p>Centrix Plus implements Odoo Enterprise for retailers, hospitality operators, and growing brands across the Gulf. We work in tight, senior teams — discovery, configuration, training, and go-live carried out by the same people who scoped the project.</p>
+        <p>Our approach is opinionated where it matters and flexible where it shouldn't matter. We don't bury complexity in a Statement of Work — we surface it upfront, in a proposal like this one.</p>
+
+        <div class="about-stats">
+          <div class="stat"><div class="v">100%</div><div class="l">Senior delivery team</div></div>
+          <div class="stat"><div class="v">GCC</div><div class="l">Regional focus</div></div>
+          <div class="stat"><div class="v">Odoo</div><div class="l">Enterprise specialists</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── CLOSING ─────────── -->
+  <section class="closing">
+    <div class="stamp">— A proposal, in good faith —</div>
+    <h2>When Mujezat Al-Shifa is ready,<br/><em>we are ready</em> to begin.</h2>
+    <a class="cta" href="mailto:burhan@centrixplus.com?subject=Mujezat%20Al-Shifa%20%C2%B7%20Odoo%20Proposal%20Acceptance">Accept &amp; Schedule Kick-off →</a>
+
+    <div class="signature">
+      <div class="sig-block">
+        <div class="lab">For Mujezat Al-Shifa</div>
+        <div class="logo-slot"><img src="assets/mujeza_logo.png" alt="Mujezat Al-Shifa"/></div>
+        <div class="line">
+          <div class="name">&nbsp;</div>
+          <div class="role">Authorised Signatory · Date</div>
+        </div>
+      </div>
+      <div class="sig-block">
+        <div class="lab">For Centrix Plus</div>
+        <div class="logo-slot" style="font-family:var(--display);font-size:32px;font-weight:600;letter-spacing:-0.04em">Centrix<span style="color:var(--crimson-deep);margin-left:4px;font-weight:500">+</span> <span style="font-weight:500">Plus</span></div>
+        <div class="line">
+          <div class="name">Burhan</div>
+          <div class="role">Centrix Plus · burhan@centrixplus.com</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>© 2026 Centrix Plus</div>
+    <div class="center">Crafted with care in Kuwait.</div>
+    <div class="right">CXP / MJZ / 2026 · 001</div>
+  </footer>
+
+</div>
+
+</body>
+</html>
